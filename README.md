@@ -8,6 +8,20 @@ The analysis focuses on movies released between 2021 and 2025 and combines Pytho
 
 The goal is to translate movie and audience data into actionable insights relevant to content strategy, media analytics, and streaming platforms.
 
+## 📊 Interactive Tableau Dashboard
+
+👉 **[View the Interactive Streaming Content Performance & Audience Insights Dashboard](https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
+
+The dashboard explores:
+
+- Audience reception and popularity
+- Vote-weighted genre performance
+- Genre trends from 2021–2025
+- International content performance
+- Hidden Gem discovery
+
+---
+
 ## Business Problem
 
 Streaming and media companies need to understand which content characteristics are associated with stronger audience reception and visibility.
@@ -20,11 +34,13 @@ This project explores questions such as:
 - How has genre representation changed between 2021 and 2025?
 - Which lower-visibility movies demonstrate strong audience satisfaction?
 
+---
+
 ## Dataset
 
-Source: TMDB Movies Dataset (2021–2025)
+**Source:** TMDB Movies Dataset (2021–2025)
 
-The original dataset contains more than 232,000 movie records with information including:
+The original dataset contains more than **232,000 movie records**, including:
 
 - Movie title
 - Release date
@@ -34,13 +50,19 @@ The original dataset contains more than 232,000 movie records with information i
 - TMDB popularity
 - Original language
 
-Because a large portion of the dataset had little or no audience voting activity, the analysis focuses on movies with at least 50 audience votes.
+During exploratory analysis, I found that a large proportion of titles had little or no audience voting activity.
 
-Final analysis subset: **4,605 movies**
+To reduce rating noise while retaining enough titles for meaningful comparisons, the analysis focuses on movies with at least **50 audience votes**.
 
-This threshold was used to reduce rating noise while retaining enough titles for meaningful comparisons across genres, languages, and release years.
+### Final Analysis Dataset
 
-## Tools & Technologies
+**4,605 movies**
+
+The 50-vote threshold is a methodological choice for this case study rather than a universal statistical standard.
+
+---
+
+## 🛠 Tools & Technologies
 
 - Python
 - Pandas
@@ -49,13 +71,16 @@ This threshold was used to reduce rating noise while retaining enough titles for
 - Tableau Public
 - Jupyter Notebook
 
+---
+
 ## Analysis Workflow
 
 ### 1. Data Cleaning
 
-- Reviewed missing values and duplicates
+- Reviewed missing values
+- Checked duplicate records
 - Converted release dates to datetime format
-- Created release year variables
+- Created release-year variables
 - Handled missing genre information
 - Evaluated audience voting activity
 - Applied a minimum threshold of 50 audience votes
@@ -74,89 +99,167 @@ The analysis explored:
 - Genre trends from 2021–2025
 - Hidden Gem identification
 
-## Key Insights
+---
 
-### Popularity and Audience Satisfaction Are Different
+# Key Insights
 
-The correlation between TMDB popularity and audience rating was approximately **0.14**, indicating only a weak positive relationship.
+## 1. Popularity and Audience Satisfaction Are Different
 
-High visibility does not necessarily correspond to strong audience satisfaction.
+The correlation between TMDB popularity and audience rating was approximately:
 
-### Animation Shows Strong Audience Reception
+**r = 0.14**
 
-Animation achieved the highest vote-weighted genre rating at approximately **7.46**, followed by Music, Family, History, and Documentary.
+This indicates only a weak positive relationship.
 
-### International Content Is Competitive
+Higher visibility therefore does not necessarily correspond to stronger audience satisfaction.
 
-English-language movies represented approximately **56%** of the analysis dataset, while non-English titles represented approximately **44%**.
+---
 
-Among languages represented by at least 25 movies, Japanese-language content achieved the highest vote-weighted audience rating at approximately **7.47**.
+## 2. Animation Shows Strong Audience Reception
 
-Korean, Chinese, Spanish, and Portuguese-language content also demonstrated competitive audience reception.
+Animation achieved the highest vote-weighted genre rating at approximately:
 
-### Action and Thriller Increased Their Representation
+**7.46**
 
-Among movies meeting the audience-voting threshold:
+It was followed by:
 
-- Thriller increased from approximately **24.1% in 2021 to 34.0% in 2025**
-- Action increased from approximately **17.5% to 26.9%**
+- Music
+- Family
+- History
+- Documentary
 
-Drama remained highly represented but declined slightly as a share of analyzed titles.
+Using vote-weighted ratings helps account for differences in audience voting activity across titles.
 
-### Hidden Gems
+---
 
-An exploratory Hidden Gem Score was developed to identify movies combining:
+## 3. International Content Shows Competitive Audience Reception
+
+English-language movies represented approximately:
+
+**56% of the analysis dataset**
+
+while non-English-language titles represented approximately:
+
+**44%**
+
+Among original languages represented by at least 25 analyzed movies, Japanese-language content achieved the highest vote-weighted audience rating:
+
+**Japanese — 7.47**
+
+Other strong-performing languages included:
+
+- Korean — 7.06
+- Chinese — 7.05
+- Spanish — 6.98
+- Portuguese — 6.95
+- English — 6.91
+
+These results suggest that several international content segments achieve competitive audience reception despite lower representation.
+
+---
+
+## 4. Action and Thriller Increased Their Representation
+
+Among movies meeting the minimum audience-voting threshold:
+
+**Thriller**
+
+2021: **24.1%**  
+2025: **34.0%**
+
+**Action**
+
+2021: **17.5%**  
+2025: **26.9%**
+
+Drama remained highly represented throughout the period but decreased slightly as a share of analyzed titles.
+
+These trends describe the composition of movies meeting the analysis threshold and should not be interpreted as changes in total film production or direct audience demand.
+
+---
+
+## 💎 5. Hidden Gems
+
+An exploratory **Hidden Gem Score** was developed to identify movies combining:
 
 - Strong audience ratings
 - Sufficient audience voting activity
 - Relatively low TMDB popularity
 
-The ranking uses:
+The score combines three normalized components:
 
-- 50% Audience Rating
-- 30% Vote Count
-- 20% Lower Popularity
+- **50% Audience Rating**
+- **30% Vote Count**
+- **20% Lower Popularity**
 
-This metric is exploratory and is intended as a content-discovery framework rather than a predictive model.
+Examples surfaced by the analysis include:
 
-## Interactive Dashboard
+- The Way to the Heart
+- Morat: Balas Perdidas
+- Franco Escamilla: Eavesdropping
+- BTS: Permission to Dance on Stage - LA
+- Rite Here Rite Now
+- The Hand of God
 
-Explore the full interactive Tableau dashboard:
+The Hidden Gem Score is an exploratory content-discovery metric rather than a statistically optimized predictive model.
 
-[View the Streaming Content Performance & Audience Insights Dashboard (https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?%3Alanguage=en-US&publish=yes&%3Asid=&%3Aredirect=auth&%3Adisplay_count=n&%3Aorigin=viz_share_link&utm_source=chatgpt.com)
+---
 
-The dashboard includes:
+# Business Recommendations
 
-- 4,605 analyzed movies
-- Average audience rating
-- Total audience votes
-- Original-language coverage
-- Popularity vs. rating analysis
-- Vote-weighted genre performance
-- Genre trends
-- International content performance
-- Hidden Gem discovery
+### 1. Monitor Action and Thriller content trends
 
-## Business Recommendations
+Action and Thriller showed the strongest increases in representation among movies reaching the audience-voting threshold.
 
-1. Monitor the growing representation of Action and Thriller content and validate these patterns against platform-specific viewing and retention metrics.
+Content teams could validate whether similar patterns appear in internal viewing, completion, and retention metrics.
 
-2. Explore Animation as a strong audience-reception segment for deeper content-performance analysis.
+### 2. Explore Animation as a strong audience-reception segment
 
-3. Investigate international content opportunities, particularly in markets showing strong audience reception despite lower representation.
+Animation achieved the strongest vote-weighted genre rating, making it an interesting segment for deeper content-performance analysis.
 
-4. Evaluate popularity and audience satisfaction as separate dimensions of content performance.
+### 3. Investigate international content opportunities
 
-5. Use discovery frameworks to surface highly rated, lower-visibility titles for potential promotion, recommendation, or catalog resurfacing.
+Several non-English-language markets demonstrated strong audience reception despite lower representation.
 
-## Limitations
+Japanese, Korean, Chinese, and Spanish-language content are particularly interesting areas for deeper analysis.
+
+### 4. Evaluate popularity and satisfaction separately
+
+Because popularity and audience ratings showed only a weak relationship, content-performance frameworks should evaluate visibility and audience satisfaction as separate dimensions.
+
+### 5. Surface lower-visibility content
+
+Discovery metrics such as the Hidden Gem Score could help identify well-received but lower-visibility titles for:
+
+- Recommendations
+- Promotion
+- Catalog resurfacing
+- Content discovery
+
+---
+
+# Limitations
+
+This analysis has several important limitations:
 
 - TMDB popularity and voting activity do not represent streaming views, watch time, completion rates, subscriber acquisition, or revenue.
-- More recent movies have had less time to accumulate audience votes.
+- More recent movies have had less time to accumulate audience votes, creating potential recency bias.
 - The 50-vote threshold is a methodological choice rather than a universal statistical standard.
 - Movies may belong to multiple genres.
 - Audience voting behavior may vary across languages, countries, genres, and fan communities.
 - The Hidden Gem Score uses manually selected weights and is not a statistically optimized predictive model.
+
+Therefore, the findings should be interpreted as exploratory content and audience insights rather than causal conclusions.
+
+---
+
+## 📈 Dashboard
+
+Explore the complete interactive visualization on Tableau Public:
+
+### 👉 [View Interactive Tableau Dashboard](https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+
+---
 
 ## Author
 
