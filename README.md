@@ -28,7 +28,8 @@ The dashboard explores:
 ![Streaming Content Performance & Audience Insights Dashboard](streaming_content_dashboard.png)
 
 ### [View the Interactive Tableau Dashboard](https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
----
+ 
+ ---
 
 ## Business Problem
 
