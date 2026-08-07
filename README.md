@@ -8,9 +8,12 @@ The analysis focuses on movies released between 2021 and 2025 and combines Pytho
 
 The goal is to translate movie and audience data into actionable insights relevant to content strategy, media analytics, and streaming platforms.
 
-## 📊 Interactive Tableau Dashboard
+## Project Links
 
-👉 **[View the Interactive Streaming Content Performance & Audience Insights Dashboard](https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
+- 📊 [Interactive Tableau Dashboard](https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+- 📓 [View Python Analysis](Streaming_Content_Performance_Analysis_Amy_Sulbaran.ipynb)
+
+## 📊 Interactive Tableau Dashboard
 
 The dashboard explores:
 
@@ -20,6 +23,11 @@ The dashboard explores:
 - International content performance
 - Hidden Gem discovery
 
+## Dashboard Preview
+
+![Streaming Content Performance & Audience Insights Dashboard](streaming_content_dashboard.png)
+
+### [View the Interactive Tableau Dashboard](https://public.tableau.com/views/streamingcontentanalysis/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 ---
 
 ## Business Problem
